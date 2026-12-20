@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.env
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Backups
+backups/
+*_backup*
+*_before_*
+dashboard_changes.txt
+
+# Screenshots and test captures
+Screenshot*
+pcap_files/
+
+# Temporary files
+.DS_Store
+
+# Old dashboard versions
+/dashboard (1).py
+/dashboard (2).py
+/dashboard_new.py
+/dashboard_dark_tables.py
+/dashboard_dark_tables_fixed.py
