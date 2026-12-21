@@ -595,12 +595,12 @@ def page_dashboard(filtered):
                 st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
     # ---- row 2: latest alert / attack types / MITRE ---------------------
-    a, b, c = st.columns([1.1, 1.2, 1.4], gap="medium")
+    a, b, c = st.columns([1.25, 1.25, 1.25], gap="medium")
 
     
     with a:
         with st.container(key="panel_latest"):
-            h1, h2 = st.columns([3, 1.3])
+            h1, h2 = st.columns([4, 1])
             h1.markdown(panel_title(ICON_BELL, "Latest Security Alert", True), unsafe_allow_html=True)
             h2.button("View All →", key="btn_va", on_click=go_to, args=("Alerts",))
             latest = filtered.iloc[0]
