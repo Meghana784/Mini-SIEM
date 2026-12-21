@@ -595,7 +595,7 @@ def page_dashboard(filtered):
                 st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
     # ---- row 2: latest alert / attack types / MITRE ---------------------
-    a, b, c = st.columns([1.2, 1.3, 1.1], gap="medium")
+    a, b, c = st.columns([1.1, 1.2, 1.4], gap="medium")
 
     
     with a:
