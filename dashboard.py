@@ -595,7 +595,7 @@ def page_dashboard(filtered):
                 st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
     # ---- row 2: latest alert / attack types / MITRE ---------------------
-    a, b, c = st.columns([1, 1.4, 1], gap="medium")
+    a, b, c = st.columns([1.2, 1.3, 1.1], gap="medium")
 
     
     with a:
@@ -648,14 +648,25 @@ def page_dashboard(filtered):
 
     with c:
         with st.container(key="panel_mitre"):
-            h1, h2 = st.columns([3, 1.3])
-            h1.markdown(panel_title(ICON_NODES, "MITRE ATT&CK Mapping", True), unsafe_allow_html=True)
-            h2.button("View Details →", key="btn_vd", on_click=go_to, args=("Reports",))
+            h1, h2 = st.columns([2.5, 1.5])
+
+            h1.markdown(
+                panel_title(ICON_NODES, "MITRE ATT&CK Mapping", True),
+                unsafe_allow_html=True
+            )
+            h2.button(
+                "View Details →",
+                key="btn_vd",
+                on_click=go_to,
+                args=("Reports",)
+            )
+
             techs = Counter()
             for rule in filtered["rule"]:
                 _, m = mitre_for(rule)
                 if m:
                     techs[(m["tactic"], m["id"], m["technique"])] += 1
+
             if techs:
                 (tactic, tid, tname), n = techs.most_common(1)[0]
                 share = n / total * 100
@@ -666,7 +677,11 @@ def page_dashboard(filtered):
                 )
             else:
                 body = '<div class="tx"><div class="a">No mapped techniques for the selected alerts.</div></div>'
-            st.markdown(f'<div class="mi">{LOCK_SHIELD}{body}</div>', unsafe_allow_html=True)
+
+            st.markdown(
+                f'<div class="mi">{LOCK_SHIELD}{body}</div>',
+                unsafe_allow_html=True
+            )
 
 
 def page_alerts(filtered, data):
