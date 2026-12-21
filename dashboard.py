@@ -595,8 +595,9 @@ def page_dashboard(filtered):
                 st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
     # ---- row 2: latest alert / attack types / MITRE ---------------------
-    a, b, c = st.columns([1.05, 1.05, 1.15], gap="medium")
+    a, b, c = st.columns([1, 1.4, 1], gap="medium")
 
+    
     with a:
         with st.container(key="panel_latest"):
             h1, h2 = st.columns([3, 1.3])
@@ -624,14 +625,18 @@ def page_dashboard(filtered):
             others = int(rc.iloc[3:].sum())
             names = top.index.tolist()
             vals = top.values.tolist()
+
             if others:
                 names.append("Others")
                 vals.append(others)
+
             palette = ["#3B82F6", "#F97316", "#22C55E", "#8B5CF6"]
-            c1, c2 = st.columns([0.8, 1.2])
+            c1, c2 = st.columns([0.9, 1.1])
+
             with c1:
                 fig = donut(names, vals, palette[:len(names)], 165)
                 st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+
             with c2:
                 rows = ""
                 for i, (n, v) in enumerate(zip(names, vals)):
