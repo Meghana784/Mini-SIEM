@@ -646,9 +646,9 @@ def page_dashboard(filtered):
                 names.append("Others")
                 vals.append(others)
             palette = ["#3B82F6", "#F97316", "#22C55E", "#8B5CF6"]
-            c1, c2 = st.columns([0.8, 1.2])
+            c1, c2 = st.columns([1, 1])
             with c1:
-                fig = donut(names, vals, palette[:len(names)], 165)
+                fig = donut(names, vals, palette[:len(names)], 135)
                 st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
             with c2:
                 rows = ""
