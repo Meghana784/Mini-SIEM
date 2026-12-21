@@ -55,13 +55,19 @@ RISK_POINTS = {"CRITICAL": 50, "HIGH": 20, "MEDIUM": 10, "LOW": 5}
 st.markdown("""
 <style>
 :root { color-scheme: dark; }
-.stApp { background: radial-gradient(ellipse at 15% 0%, #10305d 0%, #081b36 42%, #050f21 100%); color: #F4F7FC; }
+..stApp {
+    background: #071426;
+    color: #F8FAFC;
+}
 [data-testid="stHeader"] { background: transparent; }
 .block-container { max-width: 1750px; padding: 1.2rem 2.2rem 3rem; }
 p, label, li { color: #DCE7F5; }
 
 /* ---------- sidebar ---------- */
-[data-testid="stSidebar"] { background: linear-gradient(180deg,#0b2349 0%,#071632 100%); border-right: 1px solid #16345e; }
+[data-testid="stSidebar"] {
+    background: #0B1B30;
+    border-right: 1px solid #1E3A5F;
+}
 [data-testid="stSidebar"] > div:first-child { padding-top: .5rem; }
 [data-testid="stSidebar"] * { color: #DCE9FA; }
 .brand-side { text-align: center; padding: 6px 0 18px; }
@@ -98,7 +104,13 @@ p, label, li { color: #DCE7F5; }
 .sev-card svg.spark { position: absolute; right: 12px; bottom: 10px; width: 46%; height: 52px; }
 
 /* ---------- panels ---------- */
-[class*="st-key-panel_"] { background: linear-gradient(160deg, rgba(16,40,76,.92), rgba(9,27,54,.92)); border: 1px solid #1D3A63; border-radius: 14px; padding: 18px 22px 20px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+[class*="st-key-panel_"] {
+    background: linear-gradient(145deg, #14243A, #0D1B2E);
+    border: 1px solid #243B59;
+    border-radius: 14px;
+    padding: 18px 22px 20px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.25);
+}
 .st-key-panel_overview, .st-key-panel_risk { min-height: 330px; }
 .st-key-panel_latest, .st-key-panel_types, .st-key-panel_mitre { min-height: 215px; }
 .ptitle { display: flex; align-items: center; gap: 11px; font-size: 20px; font-weight: 700; color: #EAF3FF; padding-bottom: 12px; margin-bottom: 8px; border-bottom: 1px solid #17335a; }
@@ -131,15 +143,21 @@ p, label, li { color: #DCE7F5; }
 .fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg,#6D4DF2,#8B6BFF); }
 
 /* misc widgets */
-div[data-baseweb="select"] > div { background: #0f2547; border: 1px solid #2d4d7c; color: white; }
+div[data-baseweb="select"] > div { background: #14243A; border: 1px solid #2B4565; color: white; }
 .stButton > button { background: linear-gradient(135deg,#1677E8,#2454C6); color: white; border: 1px solid #4D9BFF; border-radius: 9px; font-weight: 700; }
-[data-testid="stExpander"], [data-testid="stAlert"] { background: #0f2547; border: 1px solid #2B496E; border-radius: 11px; }
+[data-testid="stExpander"], [data-testid="stAlert"] { background: #14243A; border: 1px solid #243B59; border-radius: 11px; }
 [data-testid="stDataFrame"] { border: 1px solid #2B496E; border-radius: 11px; }
 h2, h3 { color: #EAF3FF !important; }
-hr { border-color: #1D3A63; }
+hr { border-color: #243B59; }
 
 /* dark tables (high specificity + !important so Streamlit's own table styles can't turn them white) */
-.dt-wrap { overflow: auto; border: 1px solid #155E6B !important; border-radius: 12px; background: #0a1f2b !important; margin: 6px 0 14px; }
+.dt-wrap {
+    overflow: auto;
+    border: 1px solid #243B59 !important;
+    border-radius: 12px;
+    background: #0D1B2E !important;
+    margin: 6px 0 14px;
+}
 .dt-wrap table.dt { width: 100%; border-collapse: collapse; font-size: 15px; background: transparent !important; color: #E6F0FF !important; border: none !important; }
 .dt-wrap table.dt thead, .dt-wrap table.dt tbody, .dt-wrap table.dt tr { background: transparent !important; }
 .dt-wrap table.dt th { position: sticky; top: 0; background: #0f4c5c !important; color: #99F6E4 !important; text-align: left; padding: 12px 16px; font-weight: 700; white-space: nowrap; z-index: 1; border: none !important; border-bottom: 1px solid #155E6B !important; }
