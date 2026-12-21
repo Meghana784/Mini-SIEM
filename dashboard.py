@@ -70,6 +70,7 @@ p, label, li { color: #DCE7F5; }
 [data-testid="stSidebar"] [role="radiogroup"] { gap: 6px; }
 [data-testid="stSidebar"] [role="radiogroup"] label { width: 100%; padding: 12px 16px; border-radius: 10px; cursor: pointer; transition: background .15s; }
 [data-testid="stSidebar"] [role="radiogroup"] label > div:first-child { display: none; }
+[data-testid="stSidebar"] [role="radiogroup"] label > div > div:first-child:not([data-testid]) { display: none; }
 [data-testid="stSidebar"] [role="radiogroup"] label:hover { background: rgba(47,155,255,.14); }
 [data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) { background: linear-gradient(135deg,#1a73f0,#1d5fd1); box-shadow: 0 4px 14px rgba(26,115,240,.35); }
 [data-testid="stSidebar"] [role="radiogroup"] label p { font-size: 17px; font-weight: 600; color: #fff; }
@@ -99,12 +100,42 @@ p, label, li { color: #DCE7F5; }
 
 /* ---------- panels ---------- */
 [class*="st-key-panel_"] { background: linear-gradient(160deg, rgba(16,40,76,.92), rgba(9,27,54,.92)); border: 1px solid #1D3A63; border-radius: 14px; padding: 18px 22px 20px; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
-.st-key-panel_overview, .st-key-panel_risk { min-height: 330px; }
-.st-key-panel_latest, .st-key-panel_types, .st-key-panel_mitre { min-height: 215px; }
+/* Dashboard row 1: make Security Overview and Risk Score exactly equal. */
+.st-key-panel_overview,
+.st-key-panel_risk {
+    height: 370px !important;
+    min-height: 370px !important;
+    box-sizing: border-box !important;
+    overflow: hidden;
+}
+/* Dashboard row 2: keep all three analysis panels equal as well. */
+.st-key-panel_latest,
+.st-key-panel_types,
+.st-key-panel_mitre {
+    height: 440px !important;
+    min-height: 440px !important;
+    box-sizing: border-box !important;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+/* Match the chart footprints inside the two top panels. */
+.st-key-panel_overview [data-testid="stPlotlyChart"],
+.st-key-panel_risk [data-testid="stPlotlyChart"] {
+    width: 100%;
+}
+.feed-h { font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: #6f8bb3; font-weight: 700; margin: 22px 0 6px; }
+.lg-t .tmu { flex-shrink: 0; font-weight: 500; color: #9FB4D3; font-size: 14px; }
+.cap2 { color: #9FB4D3; font-size: 14px; margin-top: 10px; }
 .ptitle { display: flex; align-items: center; gap: 11px; font-size: 20px; font-weight: 700; color: #EAF3FF; padding-bottom: 12px; margin-bottom: 8px; border-bottom: 1px solid #17335a; }
-.ptitle-s { font-size: 18px; border-bottom: none; padding-bottom: 0; margin-bottom: 4px; }
-[class*="st-key-btn_"] { display: flex; justify-content: flex-end; }
+.ptitle-s { font-size: 17px; border-bottom: none; padding-bottom: 0; margin-bottom: 4px; min-width: 0; }
+.ptitle-s span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.ptitle-s svg { flex-shrink: 0; }
+[class*="st-key-btn_"] { position: absolute; top: 15px; right: 22px; width: auto !important; z-index: 5; }
+[class*="st-key-panel_"] { position: relative; }
+.ptitle-link { padding-right: 125px; }
 [class*="st-key-btn_"] button { background: none !important; border: none !important; box-shadow: none !important; color: #3DA2FF !important; font-weight: 600; padding: 2px 0 !important; min-height: 0 !important; }
+[class*="st-key-btn_"] button, [class*="st-key-btn_"] button p { white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important; width: auto; }
 [class*="st-key-btn_"] button:hover { color: #8BC5FF !important; }
 
 /* legend rows */
@@ -117,15 +148,22 @@ p, label, li { color: #DCE7F5; }
 
 /* latest alert */
 .badge { display: inline-block; padding: 7px 14px; border-radius: 7px; font-weight: 800; font-size: 14px; letter-spacing: .6px; color: #fff; }
-.la { display: flex; gap: 20px; align-items: flex-start; margin-top: 14px; }
-.la .t { font-size: 20px; font-weight: 700; color: #fff; }
-.la .s { font-size: 17px; color: #9FB4D3; margin-top: 6px; }
-.la .tm { margin-left: auto; text-align: right; color: #B7C8E2; font-size: 16px; }
+.la { margin-top: 14px; }
+.la .top2 { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.la .t { font-size: 18px; font-weight: 700; color: #fff; line-height: 1.35; overflow-wrap: anywhere; }
+.la .s { font-size: 16px; color: #9FB4D3; margin-top: 8px; }
+.la .tm { color: #B7C8E2; font-size: 15px; }
+/* attack-type legend: one line per row, long names get an ellipsis */
+.lg-t { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 15px; color: #E6F0FF; min-width: 0; border-top: 1px solid #17335a; }
+.lg-t:first-child { border-top: none; }
+.lg-t .dot { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; }
+.lg-t .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lg-t .pc { flex-shrink: 0; font-weight: 700; color: #fff; }
 
 /* mitre */
 .mi { display: flex; gap: 22px; align-items: center; margin-top: 14px; }
 .mi .tx { flex: 1; }
-.mi .tx .a { font-size: 19px; color: #fff; margin-bottom: 8px; }
+.mi .tx .a { font-size: 17px; color: #fff; margin-bottom: 8px; }
 .mi .tx .a b { font-weight: 700; }
 .track { height: 8px; border-radius: 6px; background: #1d3359; overflow: hidden; margin-top: 18px; }
 .fill { height: 100%; border-radius: 6px; background: linear-gradient(90deg,#6D4DF2,#8B6BFF); }
@@ -289,8 +327,12 @@ MITRE_MAPPING = {
         "description": "Repeated password attempts to gain unauthorized access to an account.",
     },
     "Login after failures": {
+        "id": "T1078", "technique": "Valid Accounts", "tactic": "Initial Access",
+        "description": "A successful login after repeated failures may indicate misuse of valid credentials.",
+    },
+    "Multiple failed login attempts": {
         "id": "T1110", "technique": "Brute Force", "tactic": "Credential Access",
-        "description": "A successful login following repeated failed attempts may indicate compromised credentials.",
+        "description": "Repeated failed authentication attempts may indicate password guessing or brute force activity.",
     },
     "SQL injection": {
         "id": "T1190", "technique": "Exploit Public-Facing Application", "tactic": "Initial Access",
@@ -304,12 +346,29 @@ MITRE_MAPPING = {
         "id": "T1078", "technique": "Valid Accounts", "tactic": "Initial Access",
         "description": "Use of valid credentials from an unusual source to gain access.",
     },
+    # Additional mappings are counted only when matching alerts exist in the database.
+    "ICMP Echo": {
+        "id": "T1018", "technique": "Remote System Discovery", "tactic": "Discovery",
+        "description": "ICMP echo activity can indicate host discovery or network probing.",
+    },
+    "DNS query": {
+        "id": "T1071.004", "technique": "DNS", "tactic": "Command and Control",
+        "description": "DNS traffic can be used as an application-layer communication channel.",
+    },
+    "Web scan": {
+        "id": "T1595", "technique": "Active Scanning", "tactic": "Reconnaissance",
+        "description": "Repeated probing of web-facing services can indicate active scanning.",
+    },
 }
 
 
 def mitre_for(rule):
+    text = str(rule).lower()
+    # Match the actual rule names present in this SIEM database.
+    if "suricata" in text and "icmp echo request" in text:
+        return "ICMP Echo", MITRE_MAPPING["ICMP Echo"]
     for name, details in MITRE_MAPPING.items():
-        if str(rule).lower().startswith(name.lower()):
+        if text.startswith(name.lower()):
             return name, details
     return None, None
 
@@ -497,8 +556,10 @@ def dark_table(df, height=460, sev_col=None, max_rows=1000):
         st.caption(f"Showing first {max_rows} of {len(df)} rows.")
 
 
-def panel_title(icon, title, small=False):
+def panel_title(icon, title, small=False, link=False):
     cls = "ptitle ptitle-s" if small else "ptitle"
+    if link:
+        cls += " ptitle-link"
     return f'<div class="{cls}">{icon}<span>{title}</span></div>'
 
 
@@ -511,15 +572,13 @@ def pct(n, total):
 # --------------------------------------------------
 
 def render_header():
-    now = datetime.now(TZ).strftime("%b %d, %Y • %H:%M:%S")
     st.markdown(
         '<div class="top"><div class="brand">' + LOGO_BIG +
         '<div><div class="brand-title">MINI SIEM <span class="bar">|</span> '
         '<span class="blue">SECURITY OPERATIONS CENTER</span></div>'
         '<div class="brand-sub">Advanced Security Monitoring | Threat Detection | '
         'Incident Investigation</div></div></div>'
-        '<div class="top-right"><div class="live"><span class="live-dot"></span>Live Monitoring</div>'
-        f'<div class="clock">{ICON_CLOCK}<div>{now} IST</div></div></div></div>',
+        '<div class="top-right"><div class="live"><span class="live-dot"></span>Live Monitoring</div></div></div>',
         unsafe_allow_html=True,
     )
 
@@ -600,29 +659,51 @@ def page_dashboard(filtered):
     
     with a:
         with st.container(key="panel_latest"):
-            h1, h2 = st.columns([4, 1])
-            h1.markdown(panel_title(ICON_BELL, "Latest Security Alert", True), unsafe_allow_html=True)
-            h2.button("View All →", key="btn_va", on_click=go_to, args=("Alerts",))
+            st.markdown(panel_title(ICON_BELL, "Latest Security Alert", True, True), unsafe_allow_html=True)
+            st.button("View All →", key="btn_va", on_click=go_to, args=("Alerts",))
             latest = filtered.iloc[0]
             sev = latest["severity"]
             color = SEV_COLORS.get(sev, "#64748B")
             tm = (latest["time_parsed"].strftime("%H:%M:%S") + " IST"
                   if pd.notna(latest["time_parsed"]) else str(latest["time"]))
             st.markdown(
-                '<div class="la">'
-                f'<div><span class="badge" style="background:{color}">{sev or "N/A"}</span></div>'
-                f'<div><div class="t">{latest["rule"] or "Unknown"}</div>'
-                f'<div class="s">From {latest["ip"] or "Unknown"}</div></div>'
-                f'<div class="tm">{tm}</div></div>',
+                '<div class="la"><div class="top2">'
+                f'<span class="badge" style="background:{color}">{sev or "N/A"}</span>'
+                f'<span class="tm">{tm}</span></div>'
+                f'<div class="t">{latest["rule"] or "Unknown"}</div>'
+                f'<div class="s">From {latest["ip"] or "Unknown"}</div></div>',
                 unsafe_allow_html=True,
             )
 
+            # Show up to three previous alerts with duplicate rule/IP pairs removed.
+            feed = ""
+            previous = filtered.iloc[1:].copy()
+            if not previous.empty:
+                previous["_rule_key"] = previous["rule"].fillna("Unknown").astype(str).str.strip().str.lower()
+                previous["_ip_key"] = previous["ip"].fillna("Unknown").astype(str).str.strip()
+                previous = previous.drop_duplicates(subset=["_rule_key", "_ip_key"], keep="first").head(3)
+            for _, r in previous.iterrows():
+                nm = str(r["rule"] or "Unknown").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+                t = r["time_parsed"].strftime("%H:%M") if pd.notna(r["time_parsed"]) else ""
+                dot_color = SEV_COLORS.get(r["severity"], "#64748B")
+                feed += (
+                    f'<div class="lg-t"><span class="dot" style="background:{dot_color}"></span>'
+                    f'<span class="nm" title="{nm}">{nm}</span><span class="tmu">{t}</span></div>'
+                )
+            if feed:
+                st.markdown(f'<div class="feed-h">Previous alerts</div>{feed}', unsafe_allow_html=True)
+
     with b:
         with st.container(key="panel_types"):
-            st.markdown(panel_title(ICON_BARS, "Top Attack Types", True), unsafe_allow_html=True)
+            st.markdown(
+                panel_title(ICON_BARS, "Top Attack Types", True),
+                unsafe_allow_html=True
+            )
+
             rc = filtered["rule"].replace("", "Unknown").value_counts()
             top = rc.head(3)
             others = int(rc.iloc[3:].sum())
+
             names = top.index.tolist()
             vals = top.values.tolist()
 
@@ -631,35 +712,54 @@ def page_dashboard(filtered):
                 vals.append(others)
 
             palette = ["#3B82F6", "#F97316", "#22C55E", "#8B5CF6"]
-            c1, c2 = st.columns([0.9, 1.1])
 
-            with c1:
-                fig = donut(names, vals, palette[:len(names)], 165)
-                st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+            fig = donut(names, vals, palette[:len(names)], 165)
 
-            with c2:
-                rows = ""
-                for i, (n, v) in enumerate(zip(names, vals)):
-                    rows += (
-                        f'<div class="lg-row lg-s"><span class="dot" style="background:{palette[i]}"></span>'
-                        f'<span>{n}</span><span>{pct(v, total)}</span></div>'
-                    )
-                st.markdown(f'<div style="margin-top:6px">{rows}</div>', unsafe_allow_html=True)
+            fig.update_layout(
+                height=180,
+                margin=dict(l=5, r=5, t=5, b=5),
+                showlegend=False
+            )
+
+            st.plotly_chart(
+                fig,
+                width="stretch",
+                config={"displayModeBar": False}
+            )
+
+            rows = ""
+            for i, (n, v) in enumerate(zip(names, vals)):
+                raw_name = str(n)
+                lower_name = raw_name.lower()
+                if "sql injection" in lower_name:
+                    display_name = "SQL Injection"
+                elif "icmp echo" in lower_name:
+                    display_name = "ICMP Echo"
+                elif "brute force" in lower_name:
+                    display_name = "Brute Force"
+                elif "port scan" in lower_name:
+                    display_name = "Port Scan"
+                elif "others" in lower_name:
+                    display_name = "Others"
+                else:
+                    display_name = raw_name.split(":", 1)[-1].strip() if ":" in raw_name else raw_name
+                    display_name = display_name.split(" (", 1)[0].strip()
+                safe_name = display_name.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+                rows += (
+                    f'<div class="lg-t"><span class="dot" style="background:{palette[i]}"></span>'
+                    f'<span class="nm" title="{safe_name}">{safe_name}</span>'
+                    f'<span class="pc">{pct(v, total)}</span></div>'
+                )
+
+            st.markdown(
+                f'<div style="margin-top:4px;">{rows}</div>',
+                unsafe_allow_html=True
+            )
 
     with c:
         with st.container(key="panel_mitre"):
-            h1, h2 = st.columns([2.5, 1.5])
-
-            h1.markdown(
-                panel_title(ICON_NODES, "MITRE ATT&CK Mapping", True),
-                unsafe_allow_html=True
-            )
-            h2.button(
-                "View Details →",
-                key="btn_vd",
-                on_click=go_to,
-                args=("Reports",)
-            )
+            st.markdown(panel_title(ICON_NODES, "MITRE ATT&CK Mapping", True, True), unsafe_allow_html=True)
+            st.button("View Details →", key="btn_vd", on_click=go_to, args=("Reports",))
 
             techs = Counter()
             for rule in filtered["rule"]:
@@ -668,20 +768,32 @@ def page_dashboard(filtered):
                     techs[(m["tactic"], m["id"], m["technique"])] += 1
 
             if techs:
-                (tactic, tid, tname), n = techs.most_common(1)[0]
+                ranked = techs.most_common(4)
+                (tactic, tid, tname), n = ranked[0]
                 share = n / total * 100
                 body = (
                     f'<div class="tx"><div class="a">Tactic: <b>{tactic}</b></div>'
                     f'<div class="a">Technique: <b>{tid}</b> · {tname}</div>'
-                    f'<div class="track"><div class="fill" style="width:{share:.0f}%"></div></div></div>'
+                    f'<div class="track"><div class="fill" style="width:{share:.0f}%"></div></div>'
+                    f'<div class="cap2">{n} of {total} alerts ({share:.0f}%)</div></div>'
                 )
             else:
+                ranked = []
                 body = '<div class="tx"><div class="a">No mapped techniques for the selected alerts.</div></div>'
 
-            st.markdown(
-                f'<div class="mi">{LOCK_SHIELD}{body}</div>',
-                unsafe_allow_html=True
-            )
+            st.markdown(f'<div class="mi">{LOCK_SHIELD}{body}</div>', unsafe_allow_html=True)
+
+            if len(ranked) > 1:
+                dots = ["#8B6BFF", "#3B82F6", "#22C55E"]
+                rows = ""
+                for i, ((tc, ti, tn), cnt) in enumerate(ranked[1:]):
+                    label = f"{ti} · {tn}".replace("&", "&amp;")
+                    rows += (
+                        f'<div class="lg-t"><span class="dot" style="background:{dots[i % 3]}"></span>'
+                        f'<span class="nm" title="{label} ({tc})">{label}</span>'
+                        f'<span class="tmu">{cnt}</span></div>'
+                    )
+                st.markdown(f'<div class="feed-h">Other techniques</div>{rows}', unsafe_allow_html=True)
 
 
 def page_alerts(filtered, data):
@@ -1054,7 +1166,7 @@ def main():
     )
 
     # ---- active-filter summary bar --------------------------------------
-    chips = [f'<span class="fchip main">Showing {len(filtered)} of {len(data)} alerts</span>']
+    chips = []
     if selected_sev:
         chips.append(f'<span class="fchip">Severity: {", ".join(x.title() for x in selected_sev)}</span>')
     if selected_types:
@@ -1066,7 +1178,8 @@ def main():
         chips.append(f'<span class="fchip">{time_choice}</span>')
     if query.strip():
         chips.append(f'<span class="fchip">Search: “{query.strip()}”</span>')
-    st.markdown(f'<div class="fbar">{"".join(chips)}</div>', unsafe_allow_html=True)
+    if chips:
+        st.markdown(f'<div class="fbar">{"".join(chips)}</div>', unsafe_allow_html=True)
 
     if page == "About":
         page_about(data)
